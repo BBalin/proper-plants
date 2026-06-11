@@ -1,6 +1,8 @@
 import { useState } from "react";
 import PLANTS from "./data";
 import PlantList from "./PlantList";
+import Cart from "../cart/Cart";
+
 
 export default function App() {
   const [cart, setCart] = useState([]);
@@ -22,18 +24,23 @@ export default function App() {
     }
   }
 
+  const removeFromCart = (itemToRemove) => {
+    setCart (
+      cart.map((item) => 
+        item.id === itemToRemove.id ? {...item, quantity: item.quantity - 1} : item,
+      )
+      .filter((item) => item.quantity > 0),
+    );
+  };
+
   
 
   return (
-    <main className="app">
+    <main>
       <h1>Proper Plants</h1>
       <PlantList plants={PLANTS} addToCart={addToCart}/>
       <section>
-        <h2>Cart</h2>
-        <p>Items in cart: {cart.length}</p>
-       
-
-
+        <Cart cart={cart} removeFromCart={removeFromCart} addToCart={addToCart} />
       </section>
     </main>
 
